@@ -17,3 +17,4 @@ if __name__ == "__main__":
     print("Employee Application")
     print("Total Amount:", total)
     print("Final Amount:", final_amount)
+    print("Employee Application - Updated Version")
