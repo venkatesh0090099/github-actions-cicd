@@ -1,0 +1,64 @@
+
+name: Python CI-CD Pipeline
+
+# Workflow triggers
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+# Define jobs
+jobs:
+
+  # Job 1: Automated Testing
+  test:
+    name: Application Testing
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Checkout repository code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Setup Python environment
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      # Install required dependencies
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Execute automated test cases
+      - name: Run Automated Tests
+        run: |
+          python -m pytest test_app.py -v
+
+  # Job 2: Deployment
+  deploy:
+    name: Application Deployment
+    runs-on: ubuntu-latest
+
+    # Run only after testing succeeds
+    needs: test
+
+    # Deploy only for pushes to main
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Prepare Application
+        run: |
+          echo "Preparing application..."
+          echo "Application is ready for deployment."
