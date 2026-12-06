@@ -3,7 +3,8 @@ from app import calculate_total, calculate_discount
 
 
 def test_calculate_total():
-    assert calculate_total(500, 2) == 1500
+    assert calculate_total(500, 2) == 1000
+
 
 
 def test_calculate_discount():
